@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  /* Paleta baseada no verde pedido e complemento magenta */
+  --bs-primary: #02ED55; /* verde principal */
+  --accent: #ED02A0;      /* magenta complementar */
+  --bs-secondary: #20c997; /* teal de apoio */
+  --bs-info: #0dcaf0;
+  --bs-success: #02ED55;
+  --bs-warning: #ffc107;
+  --bs-danger: #ff4d6d;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+  background: linear-gradient(135deg, #f0fff6 0%, #fff0fb 100%);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.card {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.06);
+}
+
+.card .card-header {
+  border: 0;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  background: linear-gradient(90deg, var(--bs-primary), var(--accent));
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--bs-primary), var(--accent));
+  border: none;
+}
+.btn-primary:hover { filter: brightness(0.95); }
+
+.badge.bg-info {
+  background: linear-gradient(90deg, #3bc9db, #0dcaf0) !important;
+}
+
+.table thead th {
+  background-color: #f8f9fa;
+  border-bottom: 0;
+}
+
+.form-control, .form-select {
+  border-radius: 10px;
+}
+
+.hero {
+  background: linear-gradient(90deg, var(--bs-primary), var(--accent));
+  color: #fff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}

@@ -1,0 +1,98 @@
+Fase 1: Planejamento e Configuração do Ambiente (1-2 dias)
+
+Defina o Escopo Detalhado: Liste campos de formulários. Adapte offline para web (localStorage para drafts).
+Instale Ferramentas:
+
+Python 3.10+.
+Node.js (para React).
+Editor: VS Code.
+Bibliotecas: Django, ReportLab (PDF), React, Axios.
+
+
+Crie Estrutura de Pastas:
+
+/backend: Django project.
+/frontend: React app.
+/docs: README e fluxos.
+
+
+
+Fase 2: Desenvolvimento do Backend (Django) (3-5 dias)
+
+Setup do Projeto Backend:
+
+Crie: django-admin startproject social_program em /backend.
+Crie app: python manage.py startapp core.
+Configure settings.py: Use SQLite (DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}).
+Instale deps: pip install django djangorestframework reportlab django-cors-headers (para API).
+
+
+Modelos de Dados:
+
+Em models.py: User (extend AbstractUser com role 'user'/'admin'), Inscription (nome, idade, renda, etc., foreign key para User).
+Rode migrations: python manage.py makemigrations && python manage.py migrate.
+
+
+APIs RESTful:
+
+Use Django REST Framework: Serializers para models.
+Rotas: POST /api/register, POST /api/login (JWT via simplejwt), POST /api/inscriptions, GET /api/inscriptions (com filtros, admin only), PUT /api/inscriptions/<id>, GET /api/inscriptions/<id>/pdf.</id></id>
+Admin: Use Django admin site para gerenciamento (customize com filters).
+Segurança: Auth com permissions, hash senhas.
+
+
+Geração de PDF:
+
+Use ReportLab: Função para gerar PDF a partir de dados do model.
+
+
+Teste Local: python manage.py runserver (porta 8000). Teste com Postman ou Django admin.
+
+Fase 3: Desenvolvimento do Frontend (React Web) (4-6 dias)
+
+Setup do Projeto React:
+
+Inicie: npx create-react-app frontend em /frontend.
+Instale deps: npm i axios react-router-dom bootstrap (para UI responsiva).
+
+
+Páginas e Navegação:
+
+Use React Router: LoginPage, RegisterPage, InscriptionFormPage, DashboardPage, AdminPanelPage.
+UI: Forms com React Hook Form (intuitivos), tabelas com React Table para admin.
+
+
+Funcionalidades:
+
+Cadastro/Login: Integre com backend API via Axios.
+Formulário: Multi-step, salve drafts em localStorage.
+Offline: Detecte com navigator.onLine; queue ações em localStorage para sync.
+Geração PDF: Chame API para PDF, download via blob.
+Admin: Lista com filtros, editar via forms.
+
+
+Segurança e Compatibilidade:
+
+Armazene tokens em localStorage (com httpOnly cookies se possível).
+Torne responsivo com Bootstrap.
+
+
+Teste Local: npm start (porta 3000). Proxy API em package.json: "proxy": "http://localhost:8000".
+
+Fase 4: Integração e Sincronização (2-3 dias)
+
+Conecte Frontend ao Backend: Use CORS no Django para permitir localhost:3000.
+Sincronização Offline: Implemente listener para online/offline events; sync queue de localStorage.
+Geração PDF Integrada: Backend gera e retorna PDF como response.
+
+Fase 5: Testes e Ajustes (2-3 dias)
+
+Testes Unitários: Django tests, Jest para React.
+Testes Funcionais: Simule offline (dev tools), teste forms, PDF, filtros.
+Segurança: Teste auth, CSRF.
+UI/UX: Garanta intuitividade (tooltips, validações).
+
+Fase 6: Entrega (1 dia)
+
+Pacote ZIP: Inclua /backend, /frontend, README.md, requirements.txt (pip freeze), package.json.
+Execução Local: Instruções no README para rodar backend/frontend.
